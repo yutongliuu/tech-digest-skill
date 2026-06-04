@@ -1,0 +1,11 @@
+[Unit]
+Description=Tech Digest - daily recommendation push
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+Type=oneshot
+User=__USER__
+WorkingDirectory=__SKILL_DIR__
+EnvironmentFile=__SKILL_DIR__/.env
+ExecStart=/bin/bash __SKILL_DIR__/scripts/run_daily_recommendations.sh

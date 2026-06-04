@@ -30,6 +30,10 @@ UA = {
 
 DEFAULT_PROXY = os.environ.get("TECH_DIGEST_PROXY", "")
 
+# HuggingFace base URL. Set HF_ENDPOINT=https://hf-mirror.com to use the
+# China-accessible mirror when the official site is unreachable (no proxy needed).
+HF_ENDPOINT = os.environ.get("HF_ENDPOINT", "https://huggingface.co").rstrip("/")
+
 
 def _get_session(proxy: str | None = None) -> requests.Session:
     session = requests.Session()
@@ -404,7 +408,7 @@ def fetch_hf_daily_papers(
     backoff_seconds: float = 1.0,
     session: requests.Session | None = None,
 ) -> list[dict[str, Any]]:
-    url = "https://huggingface.co/api/daily_papers"
+    url = f"{HF_ENDPOINT}/api/daily_papers"
     session = session or DEFAULT_SESSION
     last_error: Exception | None = None
     for attempt in range(retries):
@@ -435,7 +439,7 @@ def fetch_hf_daily_papers(
                 "id": pid,
                 "title": title,
                 "summary": summary,
-                "url": f"https://huggingface.co/papers/{pid}" if pid else "https://huggingface.co/papers",
+                "url": f"{HF_ENDPOINT}/papers/{pid}" if pid else f"{HF_ENDPOINT}/papers",
             }
         )
     return items

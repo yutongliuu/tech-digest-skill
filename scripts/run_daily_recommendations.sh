@@ -19,11 +19,17 @@ export GENREC_ENDPOINT="${GENREC_ENDPOINT:?GENREC_ENDPOINT is required (e.g. htt
 export GENREC_API_KEY="${GENREC_API_KEY:?GENREC_API_KEY is required}"
 export GENREC_MODEL="${GENREC_MODEL:-deepseek-chat}"
 
-# Optional proxy
+# Optional network settings
 export TECH_DIGEST_PROXY="${TECH_DIGEST_PROXY:-}"
+export HF_ENDPOINT="${HF_ENDPOINT:-https://huggingface.co}"
+
+# Sources mode:
+#   all   = Anthropic + HuggingFace + GitHub  (default)
+#   daily = HuggingFace + GitHub only         (skip Anthropic, e.g. when it's unreachable)
+MODE="${TECH_DIGEST_MODE:-all}"
 
 python3 "${SCRIPT_DIR}/genrec_pipeline.py" \
-  --mode all \
+  --mode "${MODE}" \
   --state "${STATE_FILE}" \
   --log "${ACTION_LOG}" \
   --out "${RECS}"

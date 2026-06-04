@@ -1,0 +1,11 @@
+[Unit]
+Description=Tech Digest - trigger daily push at 09:00
+
+[Timer]
+# Every day at 09:00 server local time. Change the time here if needed.
+OnCalendar=*-*-* 09:00:00
+# If the server was down at trigger time, run once after it comes back up.
+Persistent=true
+
+[Install]
+WantedBy=timers.target
